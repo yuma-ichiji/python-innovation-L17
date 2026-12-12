@@ -6,6 +6,9 @@ import random
 W = 160
 H = 120
 CELL = 8  # 1マスの大きさ（8x8）
+score=0
+speed=0.6
+esahennsuu=0
 
 # グリッドのマス数
 GRID_W = W // CELL  # 20
@@ -23,7 +26,7 @@ food = (5, 5)
 game_over = False
 
 # 移動のスピード調整用
-last_move_time = time.time()
+last_move_time = speed
 
 def place_food():
     """スネークの体と重ならないランダムな位置にエサを置く"""
@@ -37,6 +40,9 @@ def place_food():
 
 
 def update():
+    global score
+    global speed
+    global esahennsuu
     global dx, dy, last_move_time, game_over
 
     # 方向転換（逆走は不可にしている）
@@ -52,7 +58,7 @@ def update():
     now = time.time()
 
     # 0.2秒毎に1マス進む
-    if now - last_move_time < 0.2:
+    if now - last_move_time < speed:
         return
     
     last_move_time = now
@@ -79,6 +85,8 @@ def update():
     if (new_x, new_y) == food:
         # 体を伸ばす
         place_food()
+        score+=1
+        speed-=0.02
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
@@ -90,13 +98,16 @@ def draw():
     # エサの描画
     fx, fy = food
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, 8)
-
     # スネークの描画
     for i, (x, y) in enumerate(snake):
-        color = 11 if i == 0 else 7  # 頭だけ色を変える
+        color = 11 if i ==  0 else 6  # 頭だけ色を変える
         pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
-
+    pyxel.text(1,1,f"SCORE:{score}",7)
+    if game_over:
+        pyxel.text(60,60,"GAME OVER",8)
+        time.sleep(2)
+        pyxel.quit()
 
 # ゲーム開始
-pyxel.init(W, H, title="Snake Sample")
+pyxel.init(W, H, title="蛇ゲーム")
 pyxel.run(update, draw)
