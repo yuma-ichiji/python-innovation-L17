@@ -1,3 +1,4 @@
+#へびげーむ
 import pyxel
 import time
 import random
