@@ -21,7 +21,7 @@ dy = 0  # 移動方向（y）
 
 # エサ
 food = (random.randrange(GRID_W),random.randrange(GRID_H))
-
+growth_food=(random.randrange(GRID_W),random.randrange(GRID_H))
 # ゲーム状態
 game_over = False
 
@@ -61,6 +61,17 @@ def place_food():
         y = random.randrange(GRID_H)
         if (x, y) not in snake:
             food = (x, y)
+            break
+
+def place_growth_food():
+    global growth_food
+
+    while True:
+        x = random.randrange(GRID_W)
+        y = random.randrange(GRID_H)
+
+        if (x, y) not in snake and (x, y) != food:
+            growth_food = (x, y)
             break
 
 def update():
@@ -109,13 +120,17 @@ def update():
 
     # 頭を先頭に追加
     snake.insert(0, (new_x, new_y))
-
     # エサを食べたかどうか
     if (new_x, new_y) == food:
         # 体を伸ばす
         place_food()
         score+=1
         speed-=0.02
+
+    elif (new_x, new_y) == growth_food:
+        place_growth_food()
+    # snake.pop()をしないので体が1節増える
+
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
@@ -126,6 +141,9 @@ def draw():
     # エサの描画
     fx, fy = food
     pyxel.rect(fx * CELL, fy * CELL, CELL, CELL, 8)
+    # 特別な果物の描画（紫色）
+    gx, gy = growth_food
+    pyxel.rect(gx * CELL, gy * CELL, CELL, CELL, 2)
     # スネークの描画
     for i, (x, y) in enumerate(snake):
         color = 11 if i ==  0 else 6  # 頭だけ色を変える
