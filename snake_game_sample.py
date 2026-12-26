@@ -14,19 +14,44 @@ esahennsuu=0
 GRID_W = W // CELL  # 20
 GRID_H = H // CELL  # 15
 
-# スネークの初期状態（マス単位で管理）
+# スネークの初期状態（マス単位で管理）zS
 snake = [(10, 7), (9, 7), (8, 7)]  # (x, y) のタプルのリスト
 dx = 1  # 移動方向（x）
 dy = 0  # 移動方向（y）
 
 # エサ
-food = (5, 5)
+food = (random.randrange(GRID_W),random.randrange(GRID_H))
 
 # ゲーム状態
 game_over = False
 
 # 移動のスピード調整用
 last_move_time = speed
+
+def reset_game():
+    global snake, dx, dy
+    global score, speed, game_over
+    global last_move_time
+
+    # ヘビを初期位置に戻す
+    snake = [(10, 7), (9, 7), (8, 7)]
+
+    # 移動方向を初期化
+    dx = 1
+    dy = 0
+
+    # スコアとスピードを初期化
+    score = 0
+    speed = 0.6
+
+    # ゲームオーバーを解除
+    game_over = False
+
+    # 移動時間をリセット
+    last_move_time = time.time()
+
+    # エサを新しく配置
+    place_food()
 
 def place_food():
     """スネークの体と重ならないランダムな位置にエサを置く"""
@@ -44,6 +69,11 @@ def update():
     global speed
     global esahennsuu
     global dx, dy, last_move_time, game_over
+
+    if game_over:
+        if pyxel.btnp(pyxel.KEY_R):
+            reset_game()
+        return
 
     # 方向転換（逆走は不可にしている）
     if pyxel.btnp(pyxel.KEY_LEFT) and dx != 1:
@@ -105,8 +135,7 @@ def draw():
     pyxel.text(1,1,f"SCORE:{score}",7)
     if game_over:
         pyxel.text(60,60,"GAME OVER",8)
-        time.sleep(2)
-        pyxel.quit()
+        pyxel.text(63, 70, "PRESS R", 7)
 
 # ゲーム開始
 pyxel.init(W, H, title="蛇ゲーム")
