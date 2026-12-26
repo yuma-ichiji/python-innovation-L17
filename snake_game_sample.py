@@ -63,7 +63,6 @@ def place_food():
             food = (x, y)
             break
 
-
 def update():
     global score
     global speed
@@ -120,7 +119,6 @@ def update():
     else:
         # 何も食べていないので、しっぽを削除して長さを保つ
         snake.pop()
-
 
 def draw():
     pyxel.cls(0)
