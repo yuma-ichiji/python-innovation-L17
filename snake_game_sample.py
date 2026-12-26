@@ -53,14 +53,14 @@ def reset_game():
 
     # エサを新しく配置
     place_food()
+    place_growth_food()
 
 def place_food():
-    """スネークの体と重ならないランダムな位置にエサを置く"""
     global food
     while True:
         x = random.randrange(GRID_W)
         y = random.randrange(GRID_H)
-        if (x, y) not in snake:
+        if (x, y) not in snake and (x,y) !=growth_food:
             food = (x, y)
             break
 
